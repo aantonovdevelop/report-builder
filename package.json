@@ -1,0 +1,20 @@
+{
+  "name": "report-builder",
+  "version": "1.0.0",
+  "description": "Report builder application",
+  "license": "ISC",
+  "author": "Artem Antonov <aantonov.develop@gmail.com>",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "node_modules/typescript/bin/tsc",
+    "test": "./node_modules/.bin/mocha --require ts-node/register --ui bdd test/**/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.5.0",
+    "mocha": "^11.7.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}
