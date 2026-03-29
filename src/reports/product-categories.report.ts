@@ -1,4 +1,4 @@
-import {Report} from "./index.ts";
+import {Report} from "./index";
 import {DataStorage, Product, ProductCategory, ProductPrice} from "../storages";
 
 type ProductCategoriesReportResult = {

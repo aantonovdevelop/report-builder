@@ -1,4 +1,4 @@
-import {DataStorage, Product} from "./index.ts";
+import {DataStorage, Product} from "./index";
 
 export class ProductDataStorage implements DataStorage<Product> {
     public async fetch(): Promise<Array<Product>> {

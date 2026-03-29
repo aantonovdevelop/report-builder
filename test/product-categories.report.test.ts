@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import {ProductDataStorageMock} from "./mocks/product.data-storage.mock.ts";
+import {ProductDataStorageMock} from "./mocks/product.data-storage.mock";
 import {ProductCategoriesReport} from "../src/reports";
 
 describe('ProductCategoriesReport', function () {

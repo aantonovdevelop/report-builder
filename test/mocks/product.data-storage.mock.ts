@@ -1,4 +1,3 @@
-
 import {DataStorage, Product} from "../../src/storages";
 
 export class ProductDataStorageMock implements DataStorage<Product> {

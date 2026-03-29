@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import {ProductDataStorage} from "../src/storages/product.data-storage.ts";
+import {ProductDataStorage} from "../src/storages/product.data-storage";
 
 describe("ProductDataStorage", function () {
     it("should return product data from remote API", async function () {
