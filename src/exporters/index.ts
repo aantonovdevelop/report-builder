@@ -14,3 +14,4 @@ export abstract class ReportExporter<T> {
 }
 
 export {JSONExporter} from "./json.exporter";
+export {XLSXExporter} from "./xlsx.exporter";

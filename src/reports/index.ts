@@ -1,5 +1,6 @@
 export enum ReportType {
     PRODUCT_CATEGORIES,
+    ALL_PRODUCTS,
 }
 
 export interface Report<T> {
