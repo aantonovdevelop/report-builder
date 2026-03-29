@@ -6,8 +6,11 @@ export enum ExporterType {
     XLS,
 }
 
-export interface ReportExporter<T> {
-    export(report: Report<unknown>): Promise<T>
+export abstract class ReportExporter<T> {
+    protected constructor(public readonly fileExtension: string) {
+    }
+
+    abstract export(report: Report<unknown>): Promise<T>
 }
 
 export {JSONExporter} from "./json.exporter";

@@ -10,3 +10,6 @@ dist/
 
 # IDE
 .idea/
+
+# Project
+generated-reports/

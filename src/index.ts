@@ -1,11 +1,24 @@
+import fs from "node:fs/promises";
 import {ReportType} from "./reports";
 import {ExporterType} from "./exporters";
 import {ReportFactory} from "./reports/factory";
 import {ExporterFactory} from "./exporters/factory";
 import {ReportService} from "./serivces/report.service";
+import {RestAPI} from "./api/rest";
 
+const API_FLAG = "--api";
 const REPORT_FLAG = "--report";
 const EXPORTER_FLAG = "--exporter";
+
+enum APIType {
+    REST,
+    CLI
+}
+
+const API_VALUES: Record<string, APIType> = {
+    "rest": APIType.REST,
+    "cli": APIType.CLI,
+};
 
 const REPORT_VALUES: Record<string, ReportType> = {
     "product-categories": ReportType.PRODUCT_CATEGORIES,
@@ -23,6 +36,16 @@ function getArgValue(args: readonly string[], flag: string): string {
     }
 
     return args[index + 1] as string;
+}
+
+function parseApiType(value: string): APIType {
+    const apiType = API_VALUES[value.toLowerCase()];
+
+    if (apiType === undefined) {
+        throw new Error(`Unsupported API type: ${value}. Allowed values: rest, cli`);
+    }
+
+    return apiType;
 }
 
 function parseReportType(value: string): ReportType {
@@ -46,21 +69,36 @@ function parseExporterType(value: string): ExporterType {
 }
 
 function printUsage(): void {
-    console.error("Usage: node dist/index.js --report <name> --exporter <name>");
+    console.error("Usage: node dist/index.js --report <name> --exporter <name> --api <name>");
 }
 
 async function main(): Promise<void> {
     const args = process.argv.slice(2);
-    const reportArg = getArgValue(args, REPORT_FLAG);
-    const exporterArg = getArgValue(args, EXPORTER_FLAG);
 
-    const report = parseReportType(reportArg);
-    const exporter = parseExporterType(exporterArg);
+    const report = parseReportType(getArgValue(args, REPORT_FLAG));
+    const exporter = parseExporterType(getArgValue(args, EXPORTER_FLAG));
+    const api = parseApiType(getArgValue(args, API_FLAG));
 
     const reportService = new ReportService(new ReportFactory(), new ExporterFactory());
-    const result = await reportService.generate(report, exporter);
 
-    console.log(result);
+    switch (api) {
+        case APIType.REST: {
+            new RestAPI().start(3000);
+
+            break;
+        }
+        case APIType.CLI: {
+            await new Promise<void>((resolve) => {
+                reportService.generate(report, exporter, async (fileName) => {
+                    console.log(await fs.readFile(`generated-reports/${fileName}`, "utf-8"));
+
+                    resolve();
+                });
+            });
+
+            break;
+        }
+    }
 }
 
 main().catch((error: unknown) => {
