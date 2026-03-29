@@ -1,11 +1,11 @@
 import {ExporterType, JSONExporter, ReportExporter, XLSXExporter} from "./index";
 
 export interface ExporterFactory {
-    create(type: ExporterType): ReportExporter<unknown>
+    create(type: ExporterType): ReportExporter;
 }
 
 export class ExporterFactory implements ExporterFactory {
-    public create(type: ExporterType): ReportExporter<unknown> {
+    public create(type: ExporterType): ReportExporter {
         switch (type) {
             case ExporterType.JSON:
                 return new JSONExporter();

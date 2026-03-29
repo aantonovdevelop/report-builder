@@ -4,12 +4,12 @@ import {Report} from "../reports";
 
 type SheetRow = Record<string, unknown>;
 
-export class XLSXExporter extends ReportExporter<Buffer> {
+export class XLSXExporter extends ReportExporter {
     constructor() {
         super("xlsx");
     }
 
-    public async export(report: Report<unknown>): Promise<Buffer> {
+    public async export(report: Report<unknown>): Promise<string> {
         const reportData = await report.generate();
         const workbook = xlsx.utils.book_new();
 

@@ -4,8 +4,6 @@ import cors from "cors";
 import {access} from "node:fs/promises";
 import path from "node:path";
 import {ReportService} from "../services/report.service";
-import {ExporterFactory} from "../exporters/factory";
-import {ReportFactory} from "../reports/factory";
 
 const GENERATED_REPORTS_DIRECTORY = path.resolve("generated-reports");
 const FILE_NAME_PATTERN = /^[A-Za-z0-9._-]+$/;
@@ -20,7 +18,7 @@ export class RestAPI {
         this.application.use(body.json());
 
         this.application.post("/api/report/:clientId", async (req, res) => {
-            await new ReportService(new ReportFactory(), new ExporterFactory())
+            await new ReportService()
                 .generate(req.body.report, req.body.exporter, (fileName) => this.sendDoneMessage(fileName))
 
             res.send().status(200);

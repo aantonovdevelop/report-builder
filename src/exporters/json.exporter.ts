@@ -1,7 +1,7 @@
 import {Report} from "../reports";
 import {ReportExporter} from "./index";
 
-export class JSONExporter extends ReportExporter<string> {
+export class JSONExporter extends ReportExporter {
     constructor() {
         super("json");
     }

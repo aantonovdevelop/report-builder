@@ -1,8 +1,6 @@
 import fs from "node:fs/promises";
 import {ReportType} from "./reports";
 import {ExporterType} from "./exporters";
-import {ReportFactory} from "./reports/factory";
-import {ExporterFactory} from "./exporters/factory";
 import {ReportService} from "./services/report.service";
 import {RestAPI} from "./api/rest";
 
@@ -26,6 +24,7 @@ const REPORT_VALUES: Record<string, ReportType> = {
 
 const EXPORTER_VALUES: Record<string, ExporterType> = {
     "json": ExporterType.JSON,
+    "xls": ExporterType.XLS,
 };
 
 function getArgValue(args: readonly string[], flag: string): string {
@@ -86,7 +85,7 @@ async function main(): Promise<void> {
         case APIType.CLI: {
             const report = parseReportType(getArgValue(args, REPORT_FLAG));
             const exporter = parseExporterType(getArgValue(args, EXPORTER_FLAG));
-            const reportService = new ReportService(new ReportFactory(), new ExporterFactory());
+            const reportService = new ReportService();
 
             await new Promise<void>((resolve) => {
                 reportService.generate(report, exporter, async (fileName) => {
