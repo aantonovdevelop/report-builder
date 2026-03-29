@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import fs from "node:fs/promises";
-import {ReportService} from "../src/serivces/report.service";
+import {ReportService} from "../src/services/report.service";
 import {ReportFactoryMock} from "./mocks/report.factory.mock";
 import {ExporterFactory} from "../src/exporters/factory";
 import {ProductCategoriesReport, ReportType} from "../src/reports";

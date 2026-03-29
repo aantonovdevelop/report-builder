@@ -10,6 +10,12 @@
 </head>
 
 <body class="bg-light">
+<div class="position-fixed top-0 start-50 translate-middle-x mt-3 px-3 w-100" style="z-index: 1050; max-width: 640px;">
+    <div id="download-notification" class="alert alert-success d-none shadow-sm mb-0 text-center" role="alert">
+        Report is ready:
+        <a id="download-link" href="#" class="alert-link" download>Download file</a>
+    </div>
+</div>
 <main class="container py-5">
     <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
@@ -54,6 +60,8 @@
     const exporterTypeField = document.getElementById("exporterType");
     const statusField = document.getElementById("status");
     const generateButton = document.getElementById("generate-btn");
+    const downloadNotification = document.getElementById("download-notification");
+    const downloadLink = document.getElementById("download-link");
     const clientId = generateClientId();
 
     let eventSource;
@@ -83,11 +91,23 @@
             const fileName = message.split(" ")[1];
 
             setStatus(message, isCompleted ? "success" : "secondary");
+
+            if (isCompleted && fileName) {
+                showDownloadNotification(fileName);
+            }
         };
 
         eventSource.onerror = () => {
             setStatus("Event connection lost. Reload page to reconnect.", "warning");
         };
+    }
+
+    function showDownloadNotification(fileName) {
+        const encodedFileName = encodeURIComponent(fileName);
+        downloadLink.href = `${host}/api/report/download/${encodedFileName}`;
+        downloadLink.download = fileName;
+        downloadLink.textContent = `Download ${fileName}`;
+        downloadNotification.classList.remove("d-none");
     }
 
     reportForm.addEventListener("submit", async (event) => {

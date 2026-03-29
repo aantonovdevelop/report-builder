@@ -17,7 +17,8 @@ export class ReportService {
         const reportFileName = `${uuid.v4()}.${exporter.fileExtension}`;
 
         fs.writeFile(`generated-reports/${reportFileName}`, data as string)
-            .then(() => isGenerated(reportFileName));
+            // TODO: Handle error by calling different event
+            .then(() => isGenerated(reportFileName)).catch(error => console.error("Error writing file:", error));
 
         return reportFileName;
     }

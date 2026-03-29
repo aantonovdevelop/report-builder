@@ -3,7 +3,7 @@ import {ReportType} from "./reports";
 import {ExporterType} from "./exporters";
 import {ReportFactory} from "./reports/factory";
 import {ExporterFactory} from "./exporters/factory";
-import {ReportService} from "./serivces/report.service";
+import {ReportService} from "./services/report.service";
 import {RestAPI} from "./api/rest";
 
 const API_FLAG = "--api";

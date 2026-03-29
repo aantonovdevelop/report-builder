@@ -1,9 +1,14 @@
 import express, {Response} from "express";
 import body from "body-parser";
 import cors from "cors";
-import {ReportService} from "../serivces/report.service";
+import {access} from "node:fs/promises";
+import path from "node:path";
+import {ReportService} from "../services/report.service";
 import {ExporterFactory} from "../exporters/factory";
 import {ReportFactory} from "../reports/factory";
+
+const GENERATED_REPORTS_DIRECTORY = path.resolve("generated-reports");
+const FILE_NAME_PATTERN = /^[A-Za-z0-9._-]+$/;
 
 export class RestAPI {
     private readonly application: express.Express;
@@ -19,6 +24,20 @@ export class RestAPI {
                 .generate(req.body.report, req.body.exporter, (fileName) => this.sendDoneMessage(fileName))
 
             res.send().status(200);
+        });
+
+        this.application.get("/api/report/download/:fileName", async (req, res) => {
+            try {
+                const filePath = await this.resolveFilePath(req.params.fileName);
+
+                return res.download(filePath, req.params.fileName, (error) => {
+                    if (error && !res.headersSent) {
+                        res.status(500).send("Failed to download file");
+                    }
+                });
+            } catch (error) {
+                return res.send(404);
+            }
         });
 
         this.application.get("/api/events/:clientId", async (req, res) => {
@@ -42,5 +61,26 @@ export class RestAPI {
         this.clients.forEach((client) => {
             client.write(`data: completed ${fileName}\n\n`);
         });
+    }
+
+    private async resolveFilePath(fileName: string): Promise<string> {
+        if (!fileName || !FILE_NAME_PATTERN.test(fileName)) {
+            throw new Error("Invalid file name");
+        }
+
+        const resolvedFilePath = path.resolve(GENERATED_REPORTS_DIRECTORY, fileName);
+        const allowedPrefix = `${GENERATED_REPORTS_DIRECTORY}${path.sep}`;
+
+        if (resolvedFilePath !== GENERATED_REPORTS_DIRECTORY && !resolvedFilePath.startsWith(allowedPrefix)) {
+            throw new Error("Invalid file name");
+        }
+
+        try {
+            await access(resolvedFilePath);
+        } catch {
+            throw new Error("Invalid file name");
+        }
+
+        return resolvedFilePath;
     }
 }
