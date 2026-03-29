@@ -1,4 +1,16 @@
-FROM ubuntu:latest
-LABEL authors="aantonov"
+FROM node:lts-alpine
 
-ENTRYPOINT ["top", "-b"]
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY tsconfig.json ./
+COPY src ./src
+
+RUN npm run build
+RUN mkdir -p generated-reports
+
+EXPOSE 3000
+
+CMD ["node", "dist/index.js", "--api", "rest"]

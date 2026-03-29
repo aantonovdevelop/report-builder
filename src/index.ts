@@ -74,12 +74,7 @@ function printUsage(): void {
 
 async function main(): Promise<void> {
     const args = process.argv.slice(2);
-
-    const report = parseReportType(getArgValue(args, REPORT_FLAG));
-    const exporter = parseExporterType(getArgValue(args, EXPORTER_FLAG));
     const api = parseApiType(getArgValue(args, API_FLAG));
-
-    const reportService = new ReportService(new ReportFactory(), new ExporterFactory());
 
     switch (api) {
         case APIType.REST: {
@@ -87,7 +82,12 @@ async function main(): Promise<void> {
 
             break;
         }
+
         case APIType.CLI: {
+            const report = parseReportType(getArgValue(args, REPORT_FLAG));
+            const exporter = parseExporterType(getArgValue(args, EXPORTER_FLAG));
+            const reportService = new ReportService(new ReportFactory(), new ExporterFactory());
+
             await new Promise<void>((resolve) => {
                 reportService.generate(report, exporter, async (fileName) => {
                     console.log(await fs.readFile(`generated-reports/${fileName}`, "utf-8"));

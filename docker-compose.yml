@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Backend.Dockerfile
+    container_name: report-builder-backend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Frontend.Dockerfile
+    container_name: report-builder-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5000:80"
+    restart: unless-stopped
