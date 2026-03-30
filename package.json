@@ -7,7 +7,9 @@
   "type": "commonjs",
   "main": "dist/index.js",
   "scripts": {
-    "build": "node_modules/typescript/bin/tsc",
+    "prestart": "npm run build",
+    "start": "docker compose up --build",
+    "build": "rm -rf ./dist && node_modules/typescript/bin/tsc && ./replace-backend-host.sh",
     "test": "./node_modules/.bin/mocha --require ts-node/register --no-experimental-strip-types --ui bdd test/**/*.test.ts"
   },
   "devDependencies": {

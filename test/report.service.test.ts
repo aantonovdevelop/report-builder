@@ -10,13 +10,17 @@ describe("ReportService", function () {
         const service = new ReportService();
         const expected = JSON.stringify(await new ProductCategoriesReport(new ProductDataStorageMock()).generate())
 
-        return new Promise((resolve) => {
+        return new Promise((resolve, reject) => {
             service.generate(ReportType.PRODUCT_CATEGORIES, ExporterType.JSON, async (fileName) => {
                 const result = await fs.readFile(`generated-reports/${fileName}`, "utf-8");
 
-                assert.strictEqual(result, expected);
+                try {
+                    assert.strictEqual(result, expected);
+                } catch(error) {
+                    return reject(error);
+                }
 
-                resolve();
+                return resolve();
             });
         })
     });

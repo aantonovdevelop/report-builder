@@ -32,6 +32,7 @@
     "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
-    "strict": true,
-  }
+    "strict": true
+  },
+  "exclude": ["test"]
 }

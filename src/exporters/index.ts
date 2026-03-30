@@ -2,7 +2,6 @@ import {Report} from "../reports";
 
 export enum ExporterType {
     JSON,
-    XML,
     XLS,
 }
 

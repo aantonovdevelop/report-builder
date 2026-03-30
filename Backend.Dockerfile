@@ -7,6 +7,8 @@ RUN npm ci
 
 COPY tsconfig.json ./
 COPY src ./src
+COPY replace-backend-host.sh ./
+COPY .env ./
 
 RUN npm run build
 RUN mkdir -p generated-reports
